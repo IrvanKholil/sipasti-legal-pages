@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kebijakan Privasi — Sipasti</title>
+<style>
+  :root {
+    --navy: #1c2b4a;
+    --navy-soft: #2c4070;
+    --accent: #3a7bd5;
+    --accent-ink: #2361b5;
+    --green: #1e8a4c;
+    --paper: #f6f8fc;
+    --card: #ffffff;
+    --ink: #26324a;
+    --ink-soft: #5b6884;
+    --line: #e3e8f2;
+    --line-strong: #c9d3e6;
+    --code-bg: #eef2fa;
+    --focus: #3a7bd5;
+  }
+
+  :root[data-theme="dark"] {
+    --navy: #dbe6ff;
+    --navy-soft: #aebde4;
+    --accent: #6fa3e8;
+    --accent-ink: #8fb8ee;
+    --green: #4fbf82;
+    --paper: #10141f;
+    --card: #171d2c;
+    --ink: #e4e9f5;
+    --ink-soft: #97a2bd;
+    --line: #2a3348;
+    --line-strong: #3a4560;
+    --code-bg: #1d2436;
+    --focus: #7bb0ec;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --navy: #dbe6ff;
+      --navy-soft: #aebde4;
+      --accent: #6fa3e8;
+      --accent-ink: #8fb8ee;
+      --green: #4fbf82;
+      --paper: #10141f;
+      --card: #171d2c;
+      --ink: #e4e9f5;
+      --ink-soft: #97a2bd;
+      --line: #2a3348;
+      --line-strong: #3a4560;
+      --code-bg: #1d2436;
+      --focus: #7bb0ec;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent-ink); text-decoration-color: var(--line-strong); }
+  a:hover { text-decoration-color: currentColor; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .topbar {
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+  }
+  .topbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-soft) 100%);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .mark svg { width: 18px; height: 18px; }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .brand strong {
+    font-size: 0.95rem;
+    color: var(--navy);
+    letter-spacing: 0.01em;
+  }
+  .brand span {
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+  }
+
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+
+  .doc-head {
+    margin-bottom: 40px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 14px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  h1 {
+    font-size: clamp(1.7rem, 3.6vw, 2.35rem);
+    color: var(--navy);
+    margin: 0 0 12px;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  .doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+  .doc-meta b { color: var(--ink); font-weight: 600; }
+
+  .lede {
+    margin-top: 22px;
+    font-size: 1.02rem;
+    color: var(--ink);
+    max-width: 66ch;
+  }
+
+  nav.toc {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 32px 0 44px;
+  }
+  nav.toc h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+  nav.toc ol {
+    margin: 0;
+    padding-left: 1.15em;
+    columns: 2;
+    column-gap: 28px;
+  }
+  nav.toc li { break-inside: avoid; margin-bottom: 7px; font-size: 0.92rem; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent-ink); }
+  @media (max-width: 620px) {
+    nav.toc ol { columns: 1; }
+  }
+
+  section.clause {
+    padding: 30px 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  section.clause:first-of-type { border-top: none; padding-top: 0; }
+
+  .clause-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .clause-num {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-ink);
+    background: var(--code-bg);
+    border-radius: 7px;
+    padding: 3px 9px;
+    flex-shrink: 0;
+  }
+  h2 {
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin: 0;
+    letter-spacing: -0.005em;
+  }
+
+  section.clause p { margin: 0 0 14px; max-width: 68ch; }
+  section.clause p:last-child { margin-bottom: 0; }
+
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 6px 0 18px;
+  }
+  @media (max-width: 620px) {
+    .data-grid { grid-template-columns: 1fr; }
+  }
+  .data-card {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .data-card .icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--code-bg);
+    display: grid; place-items: center;
+    margin-bottom: 10px;
+  }
+  .data-card .icon svg { width: 16px; height: 16px; stroke: var(--accent-ink); }
+  .data-card h3 {
+    font-size: 0.92rem;
+    margin: 0 0 5px;
+    color: var(--ink);
+  }
+  .data-card p {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  ul.plain { margin: 0 0 14px; padding-left: 1.2em; max-width: 68ch; }
+  ul.plain li { margin-bottom: 7px; }
+
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--code-bg);
+    color: var(--navy-soft);
+  }
+  .badge.no {
+    background: color-mix(in srgb, var(--green) 14%, var(--card));
+    color: var(--green);
+  }
+
+  .callout {
+    border: 1px solid var(--line-strong);
+    border-left: 3px solid var(--accent);
+    background: var(--code-bg);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    font-size: 0.92rem;
+    margin: 4px 0 18px;
+    max-width: 68ch;
+  }
+  .callout strong { color: var(--navy); }
+
+  .contact-card {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .contact-item { display: flex; flex-direction: column; gap: 3px; }
+  .contact-item span { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+  .contact-item a, .contact-item strong { font-size: 0.98rem; color: var(--navy); font-weight: 600; }
+
+  footer {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 2.5c3 4 6.5 8.2 6.5 12A6.5 6.5 0 0 1 5.5 14.5c0-3.8 3.5-8 6.5-12Z"
+          fill="#7dd3fc" stroke="#eaf6ff" stroke-width="0.6"/>
+      </svg>
+    </div>
+    <div class="brand">
+      <strong>Sipasti</strong>
+      <span>Sistem Pelayanan Air Tirta Serambi Terintegrasi</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="doc-head">
+    <span class="eyebrow">Dokumen resmi</span>
+    <h1>Kebijakan Privasi Aplikasi Sipasti</h1>
+    <p class="lede">
+      Perumdam Tirta Serambi Kota Padang Panjang menghormati privasi setiap pengguna
+      aplikasi Sipasti. Dokumen ini menjelaskan data apa saja yang kami kumpulkan,
+      untuk apa data itu digunakan, dan bagaimana Anda dapat mengendalikannya.
+    </p>
+    <div class="doc-meta">
+      <span>Berlaku sejak <b>29 Juli 2026</b></span>
+      <span>Berlaku untuk <b>aplikasi Sipasti (Android)</b></span>
+      <span>Pengendali data <b>Perumdam Tirta Serambi Kota Padang Panjang</b></span>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Daftar isi">
+    <h2>Daftar isi</h2>
+    <ol>
+      <li><a href="#data-kami-kumpulkan">Data yang kami kumpulkan</a></li>
+      <li><a href="#cara-penggunaan">Bagaimana data digunakan</a></li>
+      <li><a href="#penyimpanan">Penyimpanan &amp; keamanan data</a></li>
+      <li><a href="#berbagi-data">Berbagi data ke pihak lain</a></li>
+      <li><a href="#izin-perangkat">Izin perangkat yang diminta</a></li>
+      <li><a href="#hak-pengguna">Hak Anda atas data pribadi</a></li>
+      <li><a href="#anak">Privasi anak-anak</a></li>
+      <li><a href="#perubahan">Perubahan kebijakan ini</a></li>
+      <li><a href="#kontak">Hubungi kami</a></li>
+    </ol>
+  </nav>
+
+  <section class="clause" id="data-kami-kumpulkan">
+    <div class="clause-head">
+      <span class="clause-num">01</span>
+      <h2>Data yang kami kumpulkan</h2>
+    </div>
+    <p>Aplikasi Sipasti mengumpulkan data berikut, hanya saat relevan dengan fitur yang sedang Anda gunakan:</p>
+
+    <div class="data-grid">
+      <div class="data-card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </div>
+        <h3>Data akun</h3>
+        <p>Email dan kata sandi saat Anda masuk ke portal pelanggan, untuk mengautentikasi akun Anda.</p>
+      </div>
+      <div class="data-card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Lokasi (GPS)</h3>
+        <p>Koordinat lokasi Anda, hanya saat Anda memakai fitur "Dapatkan Lokasi" untuk melaporkan gangguan/masalah.</p>
+      </div>
+      <div class="data-card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h1l1.4-2h7.2L17 6h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"/><circle cx="12" cy="13" r="3.2"/></svg>
+        </div>
+        <h3>Kamera &amp; foto</h3>
+        <p>Foto yang Anda ambil sendiri (misalnya foto meter air) sebagai lampiran laporan ke Perumdam.</p>
+      </div>
+      <div class="data-card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg>
+        </div>
+        <h3>Data teknis dasar</h3>
+        <p>Info koneksi standar (alamat IP, waktu akses) yang tercatat otomatis oleh server saat aplikasi memuat halaman layanan.</p>
+      </div>
+    </div>
+
+    <p>Kami <strong>tidak</strong> mengumpulkan data yang tidak relevan dengan layanan air, seperti kontak, riwayat panggilan, atau data aplikasi lain di perangkat Anda.</p>
+  </section>
+
+  <section class="clause" id="cara-penggunaan">
+    <div class="clause-head">
+      <span class="clause-num">02</span>
+      <h2>Bagaimana data digunakan</h2>
+    </div>
+    <ul class="plain">
+      <li>Mengautentikasi Anda ke portal pelanggan dan menampilkan informasi akun/tagihan Anda.</li>
+      <li>Memproses laporan gangguan atau permohonan layanan, termasuk lokasi dan foto yang Anda lampirkan.</li>
+      <li>Mengisi otomatis (autofill) email &amp; kata sandi pada kunjungan berikutnya, semata demi kenyamanan Anda.</li>
+      <li>Menjaga keandalan dan keamanan layanan (mendeteksi &amp; mencegah penyalahgunaan).</li>
+    </ul>
+  </section>
+
+  <section class="clause" id="penyimpanan">
+    <div class="clause-head">
+      <span class="clause-num">03</span>
+      <h2>Penyimpanan &amp; keamanan data</h2>
+    </div>
+    <p>
+      Data akun, laporan, lokasi, dan foto yang Anda kirim diproses dan disimpan di server
+      Perumdam Tirta Serambi (<code style="background:var(--code-bg);padding:2px 6px;border-radius:5px;font-size:0.88em;">sipasti.tirtaserambi.cloud</code>),
+      diakses melalui koneksi terenkripsi (HTTPS).
+    </p>
+    <p>
+      Email dan kata sandi untuk fitur autofill disimpan <strong>hanya di perangkat Anda sendiri</strong>,
+      dalam penyimpanan terenkripsi bawaan sistem operasi (Android Keystore) — tidak pernah
+      dikirim ke pihak mana pun selain server login Perumdam saat Anda masuk.
+    </p>
+  </section>
+
+  <section class="clause" id="berbagi-data">
+    <div class="clause-head">
+      <span class="clause-num">04</span>
+      <h2>Berbagi data ke pihak lain</h2>
+    </div>
+    <div class="badge-row">
+      <span class="badge no">Tidak dijual ke pihak ketiga</span>
+      <span class="badge no">Tidak dibagikan untuk iklan</span>
+      <span class="badge no">Tidak ada pelacak pihak ketiga</span>
+    </div>
+    <p>
+      Data Anda hanya digunakan secara internal oleh Perumdam Tirta Serambi Kota Padang Panjang
+      untuk keperluan layanan air minum. Kami tidak membagikan, menjual, atau menyewakan data
+      pribadi Anda kepada perusahaan atau pihak ketiga mana pun, kecuali diwajibkan oleh hukum
+      atau perintah instansi berwenang yang sah.
+    </p>
+  </section>
+
+  <section class="clause" id="izin-perangkat">
+    <div class="clause-head">
+      <span class="clause-num">05</span>
+      <h2>Izin perangkat yang diminta</h2>
+    </div>
+    <p>Aplikasi meminta izin Android berikut. Setiap izin hanya diminta saat fitur terkait pertama kali dipakai, dan Anda selalu bisa menolak atau mencabutnya lewat Pengaturan &gt; Aplikasi &gt; Sipasti &gt; Izin.</p>
+    <ul class="plain">
+      <li><strong>Kamera</strong> — untuk mengambil foto lampiran laporan (misalnya foto meter air).</li>
+      <li><strong>Lokasi</strong> — untuk mengisi otomatis koordinat lokasi gangguan yang Anda laporkan.</li>
+      <li><strong>Internet</strong> — untuk memuat portal layanan dan mengirim data ke server Perumdam.</li>
+    </ul>
+    <div class="callout">
+      Menolak sebuah izin hanya menonaktifkan fitur terkait (misalnya tidak bisa melampirkan foto) —
+      aplikasi tetap bisa dipakai untuk fitur lainnya.
+    </div>
+  </section>
+
+  <section class="clause" id="hak-pengguna">
+    <div class="clause-head">
+      <span class="clause-num">06</span>
+      <h2>Hak Anda atas data pribadi</h2>
+    </div>
+    <p>Anda berhak untuk:</p>
+    <ul class="plain">
+      <li>Meminta salinan data pribadi yang kami simpan tentang Anda.</li>
+      <li>Meminta koreksi data akun yang tidak akurat.</li>
+      <li>Meminta penghapusan akun dan data terkait, sepanjang tidak bertentangan dengan kewajiban pencatatan layanan publik yang berlaku.</li>
+      <li>Menghapus kredensial autofill kapan saja langsung dari perangkat Anda (hapus data aplikasi, atau lewat pengaturan aplikasi).</li>
+    </ul>
+    <p>Untuk menggunakan hak-hak ini, hubungi kami melalui kontak pada bagian akhir dokumen ini.</p>
+  </section>
+
+  <section class="clause" id="anak">
+    <div class="clause-head">
+      <span class="clause-num">07</span>
+      <h2>Privasi anak-anak</h2>
+    </div>
+    <p>
+      Sipasti adalah aplikasi layanan pelanggan air minum dan tidak ditujukan untuk anak-anak.
+      Kami tidak dengan sengaja mengumpulkan data pribadi dari anak di bawah 13 tahun.
+    </p>
+  </section>
+
+  <section class="clause" id="perubahan">
+    <div class="clause-head">
+      <span class="clause-num">08</span>
+      <h2>Perubahan kebijakan ini</h2>
+    </div>
+    <p>
+      Kami dapat memperbarui kebijakan ini dari waktu ke waktu, misalnya saat ada fitur baru.
+      Tanggal "Berlaku sejak" di bagian atas akan diperbarui setiap kali ada perubahan berarti.
+      Perubahan signifikan akan diinformasikan melalui pembaruan aplikasi atau portal Sipasti.
+    </p>
+  </section>
+
+  <section class="clause" id="kontak">
+    <div class="clause-head">
+      <span class="clause-num">09</span>
+      <h2>Hubungi kami</h2>
+    </div>
+    <p>Ada pertanyaan tentang data Anda, atau ingin mengajukan permintaan terkait hak Anda di atas? Hubungi kami:</p>
+    <div class="contact-card">
+      <div class="contact-item">
+        <span>Email</span>
+        <a href="mailto:pdamtirtaserambi@gmail.com">pdamtirtaserambi@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span>Pengendali data</span>
+        <strong>Perumdam Tirta Serambi Kota Padang Panjang</strong>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Perumdam Tirta Serambi Kota Padang Panjang. Dokumen ini berlaku untuk aplikasi Sipasti di Google Play.
+</footer>
+
+</body>
+</html>
